@@ -1,8 +1,17 @@
-import jwt from 'jsonwebtoken';
+import jwt, { SignOptions } from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'nexopps_agencyos_jwt_super_secret_key_prod_2026';
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
+const getJwtSecret = (): string => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET environment variable is required.');
+  }
+  return secret;
+};
+
+const getJwtExpiresIn = (): SignOptions['expiresIn'] => {
+  return (process.env.JWT_EXPIRES_IN || '7d') as SignOptions['expiresIn'];
+};
 
 export interface TokenPayload {
   userId: string;
@@ -13,11 +22,11 @@ export interface TokenPayload {
 }
 
 export const signToken = (payload: TokenPayload): string => {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: getJwtExpiresIn() });
 };
 
 export const verifyToken = (token: string): TokenPayload => {
-  return jwt.verify(token, JWT_SECRET) as TokenPayload;
+  return jwt.verify(token, getJwtSecret()) as TokenPayload;
 };
 
 export const hashPassword = async (password: string): Promise<string> => {

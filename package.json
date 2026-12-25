@@ -1,0 +1,16 @@
+{
+  "name": "nexopps-agencyos",
+  "version": "1.0.0",
+  "description": "NexOpps AgencyOS - Modern Multi-Tenant Performance Marketing & Lead Management OS",
+  "private": true,
+  "scripts": {
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "seed": "npm run seed --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
